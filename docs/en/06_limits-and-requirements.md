@@ -130,8 +130,8 @@ There are also Engine limits and Query limits
       <td>1000 characters</td>
     </tr>
     <tr>
-      <td>Facets</td>
-      <td>250 facets</td>
+      <td>Value Facet Size</td>
+      <td>250 values per facet</td>
     </tr>
     <tr>
       <td>Filters</td>
