@@ -20,7 +20,7 @@ To create a meta engine, contact us via the [Silverstripe Cloud portal](https://
 
 You can ask us to add or remove source engines later. The change applies to the next search.
 
-In the dashboard, the page of a meta engine lists its source engines. The schema page also lists the fields that are left out because their types differ. The page of a source engine lists the meta engines that search it.
+In the dashboard, the page of a meta engine lists its source engines. Its schema page lists each field with the source engines that have it, and marks the fields used for semantic search. The schema page also lists the fields that are left out because their types differ, with the type of each field in each source engine. The page of a source engine lists the meta engines that search it.
 
 An engine that is a source engine of a meta engine cannot be deleted. Remove it from the meta engine first.
 
