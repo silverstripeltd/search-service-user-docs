@@ -20,6 +20,8 @@ To create a meta engine, contact us via the [Silverstripe Cloud portal](https://
 
 You can ask us to add or remove source engines later. The change applies to the next search.
 
+In the dashboard, the page of a meta engine lists its source engines. The schema page also lists the fields that are left out because their types differ. The page of a source engine lists the meta engines that search it.
+
 An engine that is a source engine of a meta engine cannot be deleted. Remove it from the meta engine first.
 
 ## Searching a meta engine
@@ -72,7 +74,7 @@ A meta engine has no synonyms of its own. The [synonyms](/features/relevancy/syn
 
 ### Semantic search
 
-A meta engine uses semantic search only when each of its source engines has the same semantic fields. If they differ, the meta engine uses keyword search.
+A meta engine uses semantic search only when each of its source engines has the same semantic fields. If they differ, the meta engine uses keyword search, and the search response includes a warning in `meta.warnings`.
 
 ## What a meta engine does not do
 
