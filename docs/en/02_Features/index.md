@@ -109,7 +109,7 @@ Your Silverstripe Search **Subscription** is the combination of your selected **
       <td>✔</td>
     </tr>
     <tr>
-      <td>Federated search</td>
+      <td><a href="/features/meta-engines">Federated search (meta engines)</a></td>
       <td></td>
       <td></td>
       <td>✔</td>
@@ -145,6 +145,7 @@ This guide is arranged as you might set up your search. To start, you need to [g
     -   [Filtering](/features/search#filters)
     -   [Facets](/features/search#facets)
     -   [Suggestions](/features/search#suggestions)
+-   [Meta engines (federated search)](/features/meta-engines)
 
 ### Search relevance settings
 
