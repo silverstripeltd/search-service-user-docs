@@ -12,15 +12,24 @@ A meta engine holds no documents of its own. Its documents are the documents of 
 
 ## Setting up a meta engine
 
-To create a meta engine, contact us via the [Silverstripe Cloud portal](https://silverstripe.cloud/). Tell us the name of the meta engine and its source engines.
+Users with the Developer or Manager role on the subscription can create and manage meta engines in the dashboard.
 
 - A meta engine has from 2 to 10 source engines.
-- The source engines must be in the same subscription as the meta engine.
+- The source engines must be in the same subscription as the meta engine, and in the same environment.
 - A meta engine cannot be a source engine of another meta engine.
 
-You can ask us to add or remove source engines later. The change applies to the next search.
+To create a meta engine:
 
-In the dashboard, the page of a meta engine lists its source engines. Its schema page lists each field with the source engines that have it, and marks the fields used for semantic search. The schema page also lists the fields that are left out because their types differ, with the type of each field in each source engine. The page of a source engine lists the meta engines that search it.
+1. Open **Engines overview** and select **Create meta engine**.
+1. If your subscription has engines in more than one environment, select the environment.
+1. Enter a name. Use lower case letters, numbers and underscores. The form shows the full engine name, such as `search-acme-prod-all_sites`.
+1. Select the source engines, then select **Create meta engine**.
+
+The page of a meta engine lists its source engines. To add or remove source engines, select **Change source engines**. The change applies to the next search, and the meta engine schema is rebuilt from the selected engines.
+
+To delete a meta engine, select **Delete meta engine** on its page. Its relevance settings and curations are deleted with it. API keys that give access to this meta engine only are revoked. The source engines and their documents do not change.
+
+The schema page of a meta engine lists each field with the source engines that have it, and marks the fields used for semantic search. The schema page also lists the fields that are left out because their types differ, with the type of each field in each source engine. The page of a source engine lists the meta engines that search it.
 
 An engine that is a source engine of a meta engine cannot be deleted. Remove it from the meta engine first.
 
@@ -82,4 +91,4 @@ A meta engine does not accept requests that change documents, the schema or syno
 
 ## Analytics
 
-The analytics for a meta engine are separate from the analytics for its source engines. A click on a result records the document ID as `<source engine>|<document ID>`.
+The analytics for a meta engine are separate from the analytics for its source engines. A click on a result records the document ID as `<source engine>|<document ID>`, and records the source engine of the result.
