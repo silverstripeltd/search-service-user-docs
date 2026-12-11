@@ -12,20 +12,23 @@ A meta engine holds no documents of its own. Its documents are the documents of 
 
 ## Setting up a meta engine
 
-Users with the Developer or Manager role on the subscription can create and manage meta engines in the dashboard.
+On a plan with meta engines, **Engines overview** lists them in a **Meta engines** section below the engines, and the menu lists them in a **Meta engines** group. Users with the Developer or Manager role on the subscription can create and manage meta engines in the dashboard.
 
 - A meta engine has from 2 to 10 source engines.
-- The source engines must be in the same subscription as the meta engine, and in the same environment.
+- The source engines must be engines in the same subscription. Any engine in the subscription can be a source engine.
 - A meta engine cannot be a source engine of another meta engine.
 
 To create a meta engine:
 
-1. Open **Engines overview** and select **Create meta engine**.
-1. If your subscription has engines in more than one environment, select the environment.
-1. Enter a name. Use lower case letters, numbers and underscores. The form shows the full engine name, such as `search-acme-prod-all_sites`.
-1. Select the source engines, then select **Create meta engine**.
+1. Open **Engines overview** and select **Create meta engine** in the **Meta engines** section.
+1. Enter a name. The form shows the start of the name, `search-<subscription>-`, and you enter the rest: two parts of lower case letters, numbers and underscores joined by a hyphen, such as `prod-all`. The full engine name is then `search-acme-prod-all`.
+1. Select the source engines.
+1. Check the summary below the form. It lists the fields the meta engine will have, the fields it leaves out because their types differ between the source engines, and whether it will use keyword search only. It also lists any problem with the name or the source engines. **Create meta engine** is unavailable until the problems are fixed.
+1. Select **Create meta engine**.
 
-The page of a meta engine lists its source engines. To add or remove source engines, select **Change source engines**. The change applies to the next search, and the meta engine schema is rebuilt from the selected engines.
+The SDK builds an engine name from `BIFROST_ENGINE_PREFIX` and the index name. A site reaches a meta engine named `search-acme-prod-all` when its `BIFROST_ENGINE_PREFIX` is `search-acme-prod` and it queries the index `all`.
+
+The page of a meta engine names its source engines below the title. To add or remove source engines, select **Change source engines**. Before you save, the form lists the fields the meta engine will gain, and the fields it will leave out with the weight and boosts each loses. The change applies to the next search, and the meta engine schema is rebuilt from the selected engines.
 
 To delete a meta engine, select **Delete meta engine** on its page. Its relevance settings and curations are deleted with it. API keys that give access to this meta engine only are revoked. The source engines and their documents do not change.
 
@@ -45,6 +48,8 @@ Each result also includes:
 - `_meta.id`: the document ID in that source engine
 
 The response `meta.engine.type` is `meta`.
+
+The engines list, `POST /api/v1/engines`, gives the `type` of each engine, `default` or `meta`, and for a meta engine its `source_engines`.
 
 ### Filtering by source engine
 
@@ -87,7 +92,7 @@ A meta engine uses semantic search only when each of its source engines has the 
 
 ## What a meta engine does not do
 
-A meta engine does not accept requests that change documents, the schema or synonyms. Send these requests to the source engines. A meta engine returns an error with status `422` for these requests.
+A meta engine does not accept requests that change documents or the schema, or requests that read or change synonyms. Send these requests to the source engines. A meta engine returns an error with status `422` for these requests.
 
 ## Analytics
 
