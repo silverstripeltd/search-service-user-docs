@@ -87,3 +87,19 @@ The following data types are supported:
 ### Editing and viewing your Schema
 
 You can view your engine's current schema using the [Silverstripe Search Dashboard](https://dashboard.silverstripe.cloud/search) and the [Silverstripe Search Administration module](https://github.com/silverstripeltd/silverstripe-bifrost-admin) or with the API. Schema **must be created or updated by an API** request. For more information, refer to the [Developer’s Guide](/developers-guide).
+
+### Adding and removing fields
+
+Each time you update the schema, send every field that the engine already has, plus any new fields. The Silverstripe Search SDK does this for you on each `dev/build`, using the fields in your search configuration.
+
+If an update leaves out a field that the engine already has, the API rejects it with a `422` response that names the missing fields, and the schema stays as it was. A field cannot be removed from an engine while it holds documents.
+
+To remove a field:
+
+1. Remove the field from your search configuration.
+2. Delete the schema with a `DELETE` request to the engine's `/schema` endpoint. The first request returns a confirmation token, and you repeat the request with `?token=` to confirm it. This deletes **all documents** in the engine.
+3. Run `dev/build` to send the new schema.
+4. Reindex your content with the `SearchReindex` task.
+
+> [!WARNING]
+> Search results for the engine are empty from step 2 until the reindex in step 4 completes.
